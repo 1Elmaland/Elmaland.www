@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Elmaland Minecraft Sunucusu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- LOGIN/KAYIT EKRANI -->
+  <div id="auth-screen">
+    <div class="auth-box">
+      <h2 id="auth-title">Giriş Yap</h2>
+      
+      <input type="text" id="username" placeholder="Kullanıcı Adı">
+      <input type="password" id="password" placeholder="Şifre">
+      
+      <button id="auth-btn" onclick="login()">Giriş</button>
+      <p id="auth-toggle">Hesabın yok mu? <span onclick="toggleAuth()">Kayıt Ol</span></p>
+      <p id="auth-error"></p>
+    </div>
+  </div>
+
+  <!-- ANA SITE -->
+  <div id="main-site" style="display:none;">
+
+    <header class="hero">
+      <div class="overlay"></div>
+
+      <div class="hero-content">
+        <img src="logo.png" class="logo">
+        <h1>ELMALAND</h1>
+        <p class="desc">Survival • Skyblock • Eğlence</p>
+
+        <div class="ip-box" onclick="copyIP()">
+          <span id="ip">elmaland.falix.gg</span>
+        </div>
+
+        <p class="online">🟢 Online Oyuncu: <b>12</b></p>
+      </div>
+    </header>
+
+    <!-- KURALLAR & NEDEN ELMALAND -->
+    <section class="features">
+      <h2>Kurallar ve Neden Elmaland?</h2>
+      <div class="tab-buttons">
+        <button onclick="showTab('kurallar')">Kurallar</button>
+        <button onclick="showTab('neden')">Neden Elmaland?</button>
+      </div>
+
+      <div id="kurallar" class="tab-content">
+        <ul>
+          <li>1. Küfür yasaktır</li>
+          <li>2. Hile yapmak yasaktır</li>
+          <li>3. Başkalarına saygılı ol</li>
+        </ul>
+      </div>
+
+      <div id="neden" class="tab-content" style="display:none">
+        <ul>
+          <li>✅ Eğlenceli ve aktif sunucu</li>
+          <li>✅ Ekonomi ve PvP dengeli</li>
+          <li>✅ Etkinlikler ve sürpriz ödüller</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 Elmaland</p>
+    </footer>
+
+  </div>
+
+  <script>
+    // 1️⃣ IP kopyalama
+    function copyIP() {
+      navigator.clipboard.writeText("elmaland.falix.gg");
+      alert("IP kopyalandı!");
+    }
+
+    // 2️⃣ Tab toggle
+    function showTab(tabId){
+      document.getElementById('kurallar').style.display = 'none';
+      document.getElementById('neden').style.display = 'none';
+      document.getElementById(tabId).style.display = 'block';
+    }
+
+    // 3️⃣ Auth sistemi (frontend)
+    let isLogin = true;
+
+    function toggleAuth() {
+      isLogin = !isLogin;
+      document.getElementById('auth-title').innerText = isLogin ? "Giriş Yap" : "Kayıt Ol";
+      document.getElementById('auth-btn').innerText = isLogin ? "Giriş" : "Kayıt Ol";
+      document.getElementById('auth-error').innerText = "";
+      document.getElementById('auth-toggle').innerHTML = isLogin 
+        ? 'Hesabın yok mu? <span onclick="toggleAuth()">Kayıt Ol</span>'
+        : 'Zaten hesabın var mı? <span onclick="toggleAuth()">Giriş Yap</span>';
+    }
+
+    function login() {
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+
+      if(username === "" || password === ""){
+        document.getElementById('auth-error').innerText = "Lütfen kullanıcı adı ve şifre girin";
+        return;
+      }
+
+      if(isLogin){
+        // Giriş
+        const storedPass = localStorage.getItem(username);
+        if(storedPass && storedPass === password){
+          document.getElementById('auth-screen').style.display = "none";
+          document.getElementById('main-site').style.display = "block";
+        } else {
+          document.getElementById('auth-error').innerText = "Kullanıcı adı veya şifre hatalı";
+        }
+      } else {
+        // Kayıt
+        if(localStorage.getItem(username)){
+          document.getElementById('auth-error').innerText = "Kullanıcı zaten var";
+        } else {
+          localStorage.setItem(username, password);
+          document.getElementById('auth-error').innerText = "Kayıt başarılı! Giriş yapabilirsiniz";
+          toggleAuth();
+        }
+      }
+    }
+  </script>
+
+</body>
+</html>
