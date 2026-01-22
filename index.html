@@ -30,15 +30,13 @@
       <div class="hero-content">
         <img src="WhatsApp Image 2026-01-22 at 11.30.20.jpeg" class="logo">
         <h1>ELMALAND</h1>
-        <p class="desc">Survival • Skyblock • Eğlence</p>
-
+        <p class="desc">Survival • Skyblock • BoxPvP</p>
+        
         <div class="ip-box" onclick="copyIP()">
           <span id="ip">elmaland.aternos.me</span>
         </div>
-
-        <p class="online">🟢 Online Oyuncu: <b>12</b></p>
-      </div>
-    </header>
+<p class="online">Sunucu Durumu: <span id="server-status">Yükleniyor...</span> | Oyuncu: <b id="online-count">0</b>/<b id="max-count">0</b></p>
+       
 
     <!-- KURALLAR & NEDEN ELMALAND -->
     <section class="features">
@@ -127,7 +125,38 @@
         }
       }
     }
-  </script>
+  
+      <script>
+async function fetchOnline() {
+  try {
+    const res = await fetch("https://api.mcsrvstat.us/2/elmaland.aternos.me");
+    const data = await res.json();
 
+    const statusEl = document.getElementById("server-status");
+    const onlineEl = document.getElementById("online-count");
+    const maxEl = document.getElementById("max-count");
+
+    if (data.online) {
+      statusEl.innerText = "🟢 Online";
+      onlineEl.innerText = data.players.online || 0;
+      maxEl.innerText = data.players.max || 0;
+    } else {
+      statusEl.innerText = "🔴 Offline";
+      onlineEl.innerText = "0";
+      maxEl.innerText = "0";
+    }
+  } catch (e) {
+    document.getElementById("server-status").innerText = "❌ Hata";
+    document.getElementById("online-count").innerText = "0";
+    document.getElementById("max-count").innerText = "0";
+  }
+}
+
+// İlk yüklemede çalıştır
+fetchOnline();
+
+// 30 saniyede bir yeniler
+setInterval(fetchOnline, 30000);
+</script>
 </body>
 </html>
