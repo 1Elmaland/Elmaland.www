@@ -33,8 +33,8 @@
         <p class="desc">Survival • Skyblock • BoxPvP</p>
         
         <div class="ip-box" onclick="copyIP()">
-          <span id="ip">elmaland.aternos.me</span>
-        </div>
+  <span id="ip">elmaland.aternos.me</span>
+</div>
 <p class="online">Sunucu Durumu: <span id="server-status">Yükleniyor...</span> | Oyuncu: <b id="online-count">0</b>/<b id="max-count">0</b></p>
        
 
@@ -157,6 +157,13 @@ fetchOnline();
 
 // 30 saniyede bir yeniler
 setInterval(fetchOnline, 30000);
+</script>
+      <script>
+function copyIP() {
+  const ip = document.getElementById("ip").innerText; // artık span içinden alıyor
+  navigator.clipboard.writeText(ip);
+  alert("IP kopyalandı: " + ip);
+}
 </script>
 </body>
 </html>
