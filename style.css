@@ -126,11 +126,11 @@ footer {
 .bg-logo {
   position: fixed;
   inset: 0;
-  background: url("WhatsApp Image 2026-01-22 at 11.30.20.jpeg") no-repeat center;
+  background: url("logo.png") no-repeat center;
   background-size: 300px;
   opacity: 0.07;
-  z-index: -1;
-  pointer-events: none;
+  z-index: -10;              /* 🔴 çok önemli */
+  pointer-events: none;      /* 🔴 tıklamayı kapatır */
 }
 
 @keyframes fade {
